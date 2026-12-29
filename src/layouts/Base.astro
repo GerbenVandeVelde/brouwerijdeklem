@@ -1,0 +1,84 @@
+---
+import '@fontsource/fira-sans/400.css';
+import '@fontsource/fira-sans/400-italic.css';
+import '@fontsource/fira-sans/700.css';
+import '@fontsource/fira-sans/700-italic.css';
+import '@fontsource/bebas-neue/400.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { nav, site } from '../data/site';
+
+interface Props { title?: string; description?: string; image?: string; section?: string }
+const { title, description, image = '/images/logo.webp', section } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.name;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
+const canonical = new URL(path, Astro.site);
+const active = section ?? path;
+const activeLabel = nav.find((n) => n.href === active)?.label ?? site.name;
+---
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+  </head>
+  <body>
+    <a class="skip" href="#inhoud">Naar de inhoud</a>
+    <header class="top">
+      <a class="top-logo" href="/"><img src="/images/logo.webp" alt="Brouwerij De Klem, home" width="64" height="40" /></a>
+      <span class="top-title" aria-hidden="true">{activeLabel}</span>
+      <button class="menu-knop" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav id="menu" aria-label="Hoofdmenu">
+        {nav.map((n) => <a href={n.href} aria-current={active === n.href ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+    </header>
+
+    <div class="snel">
+      <a href={site.phoneHref} aria-label="Bel nu"><Icon name="phone" size={20} /></a>
+      <a href={`mailto:${site.email}`} aria-label="Stuur ons een e-mail"><Icon name="mail" size={20} /></a>
+      <a href={site.maps} aria-label="Vind ons"><Icon name="pin" size={20} /></a>
+    </div>
+
+    <main id="inhoud"><slot /></main>
+
+    <footer>
+      <div class="wrap foot">
+        <img class="foot-logo" src="/images/logo.webp" alt="Brouwerij De Klem" width="234" height="147" loading="lazy" />
+        <div class="foot-contact">
+          <h3>Contactgegevens</h3>
+          <a href={site.phoneHref}><Icon name="phone" size={30} />{site.phone}</a>
+          <a href={`mailto:${site.email}`}><Icon name="mail" size={30} />{site.email}</a>
+          <a href={site.maps}><Icon name="pin" size={30} />{site.address}</a>
+        </div>
+        <div>
+          <h3>Sociale Media</h3>
+          <p class="social">
+            <a href={site.facebook} aria-label="Facebook"><Icon name="facebook" size={32} /></a>
+            <a href={site.instagram} aria-label="Instagram"><Icon name="instagram" size={32} /></a>
+          </p>
+          <p>Copyright © Alle rechten voorbehouden</p>
+        </div>
+      </div>
+      <div class="foot-bar"><a href="/verkoopvoorwaarden">Verkoopvoorwaarden</a></div>
+    </footer>
+    <script>
+      const knop = document.querySelector<HTMLButtonElement>('.menu-knop')!;
+      const zet = (open: boolean) => {
+        knop.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('menu-open', open);
+      };
+      knop.addEventListener('click', () => zet(knop.getAttribute('aria-expanded') !== 'true'));
+      addEventListener('keydown', (e) => { if (e.key === 'Escape') { zet(false); } });
+    </script>
+  </body>
+</html>

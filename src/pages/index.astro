@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+const usps = [
+  ['Lokaal', 'Onze bieren focussen', 'op de lokale markt'],
+  ['Onafhankelijk', 'Brouwerij De Klem is', 'onafhankelijk en familiaal'],
+  ['Uniek', 'Al onze bieren zijn een uniek recept', 'met hergisting op de fles'],
+];
+const bieren = [
+  { naam: 'Hellegat', sub: 'Het steenbakkersbier', foto: 'hellegat-glas', tekst: ['Hellegat, Belgisch bier van de Rupelstreek, gebrouwen door Brouwerij De Klem ter ere van de arbeiders die eeuwen geleden in de steenbakkerijen langs de rivier werkten en deels werden uitbetaald met bier.'] },
+  { naam: 'Rupeliaan', sub: 'Dé smaak van de Rupelstreek', foto: 'rupeliaan-fles', tekst: ['De naam spreekt voor zich… Rupeliaan werd gelanceerd als hét bier van de Rupelstreek.', 'Je vindt dan ook de symbolen van de 5 gemeenten terug in het wapenschild.'] },
+  { naam: 'Zoölogie Collectie', sub: 'Limited editions', foto: 'zoologie-bier', tekst: ['De Zoölogie Collectie is een serie van speciaalbieren met uiteenlopende smaken, kleuren, ....', 'Alle bierstijlen komen vroeg of laat in dit wisselprogramma aan de beurt. Daarom zijn deze bieren qua beschikbaarheid beperkt in tijd en aanbod.'] },
+];
+const foto = (n: string) => `--foto: url(/images/${n}.webp)`;
+---
+<Base description="Brouwerij De Klem in Niel biedt ambachtelijk gebrouwen bieren, vol van liefde en vakmanschap. Ontdek onze smaken!">
+  <section class="hero wrap">
+    <div class="hero-tekst">
+      <h1>Proef onze passie!</h1>
+      <p>Brouwerij De Klem in Niel biedt ambachtelijk gebrouwen bieren, vol van liefde en vakmanschap. Ontdek onze smaken!</p>
+      <a class="knop" href="/catalogue">Producten bekijken</a>
+    </div>
+    <div class="hero-beeld">
+      <div class="vorm hero-foto" style={foto('hellegat-hero')} role="img" aria-label="Glas Hellegat op een houten tafel"></div>
+      <i class="deco staand" style="left:515px;top:0;width:149px;height:172px;background:var(--blauw);opacity:.1"></i>
+      <i class="deco liggend" style="left:0;top:458px;width:213px;height:186px;background:var(--blauw);opacity:.4"></i>
+      <i class="deco staand" style="left:638px;top:183px;width:90px;height:103px;background:var(--geel);opacity:.8"></i>
+      <i class="deco staand" style="left:638px;top:623px;width:64px;height:72px;background:var(--geel);opacity:.6"></i>
+    </div>
+  </section>
+
+  <section class="bar">
+    <div class="vorm bar-foto" style={foto('klem-bar')}></div>
+    <i class="deco staand bar-hex"></i>
+    <div class="bar-tekst">
+      <h2 class="streep">Ontdek De Klem Bar:</h2>
+      <p>Iedere donderdagavond kan je terecht in De Klem Bar om onze bieren te ontdekken en de bieren af te halen.</p>
+    </div>
+  </section>
+
+  <section class="usps wrap midden">
+    <h2 class="streep">Brouwerij De Klem</h2>
+    <div class="drie">
+      {usps.map(([titel, a, b]) => (
+        <div>
+          <svg width="72" height="83" viewBox="0 0 72 83" fill="none" stroke="#638090" stroke-width="4" aria-hidden="true"><path d="M36 2.8 69.5 22.2v38.6L36 80.2 2.5 60.8V22.2z" /><path d="m20.8 44 12.4 8.7 16.1-23.3" /></svg>
+          <h3>{titel}</h3>
+          <p>{a}<br />{b}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="grijs">
+    <div class="wrap drie midden">
+      <div class="proeverij">
+        <h3>Bierproeverijen</h3>
+        <p class="klein">Interesse in een bierproeverij?<br />Contacteer ons via <a href="mailto:info@brouwerijdeklem.be">info@brouwerijdeklem.be</a></p>
+        <div class="vorm liggend zeshoek" style={foto('bierproeverij')}></div>
+      </div>
+      <div>
+        <h3>Brouwerij De Klem</h3>
+        <img class="ketel" src="/images/ketel-hoog.webp" alt="Brouwketel van Brouwerij De Klem" width="305" height="381" loading="lazy" />
+      </div>
+      <div class="events">
+        <h3>Events</h3>
+        <p class="klein">Graag onze bieren op uw event?<br />Contacteer ons via <a href="mailto:info@brouwerijdeklem.be">info@brouwerijdeklem.be</a></p>
+        <div class="vorm liggend zeshoek" style={foto('festival')}></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bieren wrap midden">
+    <h2 class="streep">De bieren van Brouwerij De Klem</h2>
+    <div class="drie">
+      {bieren.map((b) => (
+        <div>
+          <div class="vorm staand bierfoto" style={foto(b.foto) + (b.foto === 'rupeliaan-fles' ? '; background-position: 0 0' : '')}></div>
+          <h3>{b.naam}</h3>
+          <p>{b.sub}</p>
+          <div class="klein">{b.tekst.map((t) => <p>{t}</p>)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; height: 755px; }
+  .hero-tekst { width: 472px; padding-top: 190px; flex: none; }
+  h1 { font-size: 100px; line-height: 1; margin-bottom: 14px; }
+  .hero-tekst p { max-width: 462px; margin-bottom: 47px; }
+  .hero-beeld { position: relative; margin-top: 60px; flex: 1; }
+  .hero-foto { position: absolute; left: 64px; width: 574px; height: 664px; clip-path: var(--hex-staand); }
+  .bar { position: relative; background: var(--licht); height: 520px; }
+  .bar-foto { width: 522px; height: 520px; clip-path: polygon(0 0, 78.5% 0, 100% 29.4%, 100% 70.6%, 78.5% 100%, 0 100%); }
+  .bar-hex { left: 485px; top: 309px; width: 177px; height: 204px; background: var(--geel); }
+  .bar-tekst { position: absolute; left: 700px; top: 94px; right: 40px; max-width: 540px; }
+  .bar-tekst p { margin-top: 38px; }
+  .drie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .usps { padding-block: 46px 50px; }
+  .usps .drie { margin-top: 44px; }
+  .usps h3 { margin: 24px 0 24px; }
+  .usps svg { margin: 0 auto; display: block; }
+  .grijs { background: var(--licht); padding: 88px 0 167px; }
+  .grijs .drie { gap: 38px; }
+  .grijs .klein { line-height: 2.07; margin-top: 12px; }
+  .zeshoek { width: 100%; aspect-ratio: 387 / 336; margin-top: 12px; }
+  .ketel { margin: 45px auto 0; width: 305px; }
+  .bieren { padding-block: 46px 24px; }
+  .bieren .drie { gap: 60px; margin-top: 38px; }
+  .bierfoto { width: 196px; height: 226px; margin: 0 auto 24px; }
+  .bieren h3 { margin-bottom: 11px; }
+  .bieren .klein { margin-top: 15px; }
+  @media (max-width: 1239px) and (min-width: 768px) {
+    .hero { height: auto; padding-bottom: 60px; align-items: center; }
+    .hero-tekst { width: 45%; padding-top: 60px; }
+    h1 { font-size: clamp(56px, 8vw, 100px); }
+    .hero-foto { position: static; width: 100%; height: auto; aspect-ratio: 574 / 664; }
+    .hero-beeld .deco { display: none; }
+    .bar { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .bar-foto { width: 100%; }
+    .bar-hex { display: none; }
+    .bar-tekst { position: static; padding: 94px 40px 0 0; }
+  }
+  @media (max-width: 767px) {
+    .hero { height: auto; flex-direction: column-reverse; padding-block: 18px 35px; }
+    .hero-tekst { width: auto; padding-top: 16px; }
+    h1 { font-size: 40px; line-height: 48px; margin-bottom: 16px; }
+    .hero-tekst p { margin-bottom: 20px; }
+    .hero-tekst .knop { display: block; font-size: 16px; padding: 14px; }
+    .hero-beeld { margin: 0; flex: none; }
+    .hero-foto { position: static; width: 100%; height: 410px; clip-path: none; }
+    .hero-beeld .deco { display: none; }
+    .bar { height: auto; padding: 18px; }
+    .bar-foto { position: absolute; inset: 0; width: auto; height: auto; clip-path: none; }
+    .bar-hex { position: relative; display: block; left: 0; top: 0; margin: 0 auto 10px; width: 190px; height: 219px; }
+    .bar-tekst { position: relative; left: 0; top: 0; right: 0; background: var(--licht); padding: 35px 18px 70px; }
+    .drie { grid-template-columns: 1fr; }
+    .usps { padding-block: 35px 38px; }
+    .usps .drie { margin-top: 20px; gap: 24px; }
+    .usps h3 { margin: 18px 0; }
+    .grijs { padding: 18px 0 35px; }
+    .proeverij, .events { display: flex; flex-direction: column; }
+    .proeverij .zeshoek, .events .zeshoek { order: -1; clip-path: none; margin: 0 0 38px; height: 307px; aspect-ratio: auto; }
+    .ketel { margin-top: 0; }
+    .grijs .klein { margin-top: 4px; }
+    .bieren { padding-block: 35px 20px; }
+    .bieren .drie { margin-top: 20px; gap: 28px; }
+    .bierfoto { clip-path: none; margin-bottom: 18px; }
+  }
+</style>

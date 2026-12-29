@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import { blogCategories, formatDate } from '../data/blog';
+interface Props { category?: string; heading: string }
+const { category, heading } = Astro.props;
+const posts = (await getCollection('blog'))
+  .filter((p) => !category || (p.data.categories as string[]).includes(category))
+  .sort((a, b) => +b.data.date - +a.data.date);
+---
+<div class="wrap">
+  <h1 class="midden">{heading}</h1>
+  <div class="blog">
+    <nav aria-label="Categorieën">
+      <a href="/blog" aria-current={!category ? 'page' : undefined}>Alle berichten</a>
+      {blogCategories.map((c) => <a href={`/blog/${c.slug}`} aria-current={category === c.slug ? 'page' : undefined}>{c.name}</a>)}
+    </nav>
+    <div class="posts">
+      {posts.map((p) => (
+        <a class="post" href={`/blog/${p.id}`}>
+          <img src={p.data.image} alt="" width="300" height="232" loading="lazy" />
+          <div>
+            <h2>{p.data.title}</h2>
+            <p class="kort">{p.data.excerpt}</p>
+            <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date)}</time>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
+<style>
+  h1 { font-size: 40px; margin: 20px 0 48px; }
+  .blog { display: grid; grid-template-columns: 180px 1fr; gap: 48px; padding-bottom: 26px; }
+  nav { border-right: 1px solid var(--tekst); padding: 16px 16px 16px 0; }
+  nav a { display: block; padding: 8px; margin-bottom: 8px; letter-spacing: .4px; }
+  nav a[aria-current] { background: var(--blauw); color: #fff; }
+  nav a:not([aria-current]):hover { color: var(--blauw); }
+  .posts { display: grid; gap: 82px; }
+  .post { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: center; }
+  .post img { width: 100%; height: 232px; object-fit: cover; }
+  .post:hover h2 { color: var(--blauw); }
+  h2 { font-size: 28px; margin-bottom: 10px; }
+  .kort { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 16px; }
+  @media (max-width: 900px) {
+    .blog { grid-template-columns: 1fr; gap: 24px; }
+    nav { border: 0; padding: 0; display: flex; flex-wrap: wrap; }
+  }
+  @media (max-width: 767px) {
+    h1 { font-size: 28px; margin-bottom: 20px; }
+    .posts { gap: 40px; }
+    .post { grid-template-columns: 1fr; gap: 16px; }
+    h2 { font-size: 24px; }
+  }
+</style>

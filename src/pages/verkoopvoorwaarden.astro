@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import html from '../data/verkoopvoorwaarden.html?raw';
+---
+<Base title="Verkoopvoorwaarden"><article class="wrap tekst voorwaarden" set:html={html} /></Base>
+<style is:global>
+  .voorwaarden { max-width: 900px; padding-block: 60px; font-size: 16px; }
+  .voorwaarden h2, .voorwaarden h3 { margin-top: 32px; }
+  .voorwaarden p { margin-top: 12px; }
+</style>

@@ -1,0 +1,82 @@
+:root {
+  --tekst: #3c3c3c;
+  --blauw: #638090;
+  --licht: #e9edef;
+  --geel: #ffe9ac;
+  --hex-staand: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  --hex-liggend: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--tekst); background: #fff; font: 400 20px/1.6 'Fira Sans', sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+main a:not([class]):hover, footer a:hover { color: var(--blauw); }
+:focus-visible { outline: 3px solid var(--blauw); outline-offset: 2px; }
+h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; line-height: 1.2; margin: 0; text-transform: uppercase; }
+h2 { font-size: 40px; }
+h3 { font-size: 28px; }
+p { margin: 0; }
+ul { margin: 0; }
+.wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+.midden { text-align: center; }
+.streep::after { content: ''; display: block; width: 180px; height: 4px; background: var(--blauw); margin-top: 20px; }
+.midden .streep::after, .streep.midden::after { margin-inline: auto; }
+.klein { font-size: 14px; }
+.knop { display: inline-block; background: var(--blauw); color: #fff; font: 400 22px/1.4 'Fira Sans', sans-serif; padding: 15px 34px; border: 0; cursor: pointer; text-align: center; }
+.knop:hover { background: #4d6776; }
+.vorm { background: var(--foto) 50% 0 / cover no-repeat; }
+.deco { position: absolute; pointer-events: none; }
+.staand { clip-path: var(--hex-staand); }
+.liggend { clip-path: var(--hex-liggend); }
+.skip { position: absolute; left: -999px; z-index: 20; background: #fff; padding: 8px 16px; }
+.skip:focus { left: 0; }
+
+/* kop */
+.top { background: var(--licht); height: 67px; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; position: relative; }
+.top-title, .menu-knop { display: none; }
+.top nav { display: flex; gap: 48px; font-size: 18px; line-height: 22px; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--blauw); }
+
+/* snelknoppen */
+.snel { position: fixed; right: 0; top: 324px; z-index: 5; display: grid; gap: 4px; }
+.snel a { width: 56px; height: 48px; background: var(--blauw); color: #fff; display: grid; place-items: center; border-radius: 4px 0 0 4px; box-shadow: 0 2px 8px rgb(0 0 0 / 15%); }
+.snel a:hover { background: #4d6776; }
+
+/* voet */
+footer { border-top: 1px solid #d5d5d5; }
+.foot { display: grid; grid-template-columns: 234px 460px 1fr; padding-block: 60px 74px; column-gap: 59px; }
+.foot-contact a:last-child { max-width: 304px; }
+.foot-contact a { display: flex; align-items: center; gap: 8px; line-height: 24px; margin-top: 16px; }
+.foot-contact svg { flex: none; }
+.social { display: flex; gap: 20px; margin: 21px 0 24px; }
+.foot-bar { background: var(--blauw); color: #fff; padding: 25px 69px; }
+.foot-bar a:hover { color: #fff; text-decoration: underline; }
+
+/* opgemaakte tekst */
+.tekst p + p, .tekst ul { margin-top: 20px; }
+.tekst img { margin: 20px 0; width: 100%; }
+
+@media (max-width: 1000px) {
+  .foot { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  .foot-logo { grid-column: 1 / -1; margin: 0 auto; }
+}
+@media (max-width: 767px) {
+  h2 { font-size: 28px; }
+  h3 { font-size: 24px; }
+  .wrap { padding: 0 18px; }
+  .top { height: 49px; padding: 0 15px; }
+  .top-logo { display: none; }
+  .top-title { display: block; font-size: 18px; }
+  .menu-knop { display: grid; gap: 6px; background: none; border: 0; padding: 12px 0 12px 12px; cursor: pointer; }
+  .menu-knop span { display: block; width: 24px; height: 2px; background: var(--tekst); }
+  .top nav { display: none; position: absolute; top: 49px; left: 0; right: 0; z-index: 10; background: var(--tekst); color: var(--licht); flex-direction: column; gap: 0; font-size: 16px; }
+  .top nav a { padding: 13px 24px; }
+  .top nav a[aria-current] { color: inherit; font-weight: 700; }
+  .menu-open .top nav { display: flex; }
+  .streep::after { display: none; }
+  .foot-contact a:last-child { max-width: none; }
+  .foot { grid-template-columns: 1fr; padding-block: 20px 40px; row-gap: 18px; }
+  .social { margin: 14px 0; }
+  .foot-bar { padding: 25px 18px; text-align: center; }
+}

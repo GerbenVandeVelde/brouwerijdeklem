@@ -1,0 +1,65 @@
+---
+import { categories, priceLabel, products } from '../data/shop';
+interface Props { category?: string }
+const { category } = Astro.props;
+const list = products.filter((p) => !category || p.category === category);
+const title = categories.find((c) => c.slug === category)?.name ?? 'Alle producten';
+---
+<div class="wrap shop">
+  <p class="kruimel"><a href="/">Home</a> › {category && <><a href="/shop">Alle producten</a> › </>}<b>{title}</b></p>
+  <h1>{title}</h1>
+  <input class="zoek" type="search" placeholder="Doorzoek producten" aria-label="Doorzoek producten" />
+  <div class="kolommen">
+    <nav aria-label="Categorieën">
+      <a href="/shop" aria-current={!category ? 'page' : undefined}>Alle producten</a>
+      {categories.map((c) => <a href={`/shop/categorie/${c.slug}`} aria-current={category === c.slug ? 'page' : undefined}>{c.name}</a>)}
+    </nav>
+    <div>
+      <ul class="raster">
+        {list.map((p) => (
+          <li data-naam={p.name.toLowerCase()}>
+            <a href={`/shop/${p.slug}`}>
+              <img src={p.images[0]} alt="" width="176" height="176" loading="lazy" class:list={{ heel: p.images[0].includes('logo') }} />
+              <span>{p.name}</span>
+              <b>{priceLabel(p)}</b>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="leeg" role="status" hidden>Geen producten gevonden.</p>
+    </div>
+  </div>
+</div>
+<script>
+  const zoek = document.querySelector<HTMLInputElement>('.zoek')!;
+  const items = [...document.querySelectorAll<HTMLElement>('.raster li')];
+  zoek.addEventListener('input', () => {
+    const q = zoek.value.trim().toLowerCase();
+    items.forEach((li) => (li.hidden = !li.dataset.naam!.includes(q)));
+    document.querySelector<HTMLElement>('.leeg')!.hidden = items.some((li) => !li.hidden);
+  });
+</script>
+<style>
+  .shop { padding-block: 80px 96px; }
+  .kruimel, nav, .zoek { font-size: 14px; }
+  h1 { font: 700 40px/1.2 'Fira Sans', sans-serif; text-transform: none; margin-top: 10px; }
+  .zoek { display: block; width: 320px; max-width: 100%; height: 42px; margin: 48px 0 48px auto; padding: 0 16px; border: 1px solid var(--tekst); border-radius: 4px; font-family: inherit; color: inherit; background: #fff; }
+  .kolommen { display: grid; grid-template-columns: 170px 1fr; gap: 30px; }
+  nav a { display: block; margin-bottom: 15px; }
+  nav a[aria-current], nav a:hover { color: var(--blauw); }
+  .raster { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 40px 30px; font-size: 16px; line-height: 22px; }
+  .raster img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 4px; margin-bottom: 14px; }
+  .raster img.heel { object-fit: contain; }
+  .raster span { display: block; margin-bottom: 8px; }
+  .raster b { color: var(--blauw); }
+  .raster a:hover span { text-decoration: underline; }
+  @media (max-width: 767px) {
+    .shop { padding-block: 26px 40px; }
+    h1 { font-size: 28px; margin: 4px 0 0; }
+    .zoek { margin: 20px 0; width: 100%; }
+    .kolommen { grid-template-columns: 1fr; gap: 24px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a { margin: 0; padding: 8px 14px; border: 1px solid var(--tekst); border-radius: 4px; font-weight: 700; }
+    .raster { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  }
+</style>
