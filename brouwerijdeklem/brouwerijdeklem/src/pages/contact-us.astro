@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact" description="Heb je vragen over onze producten of wil je een bestelling plaatsen? Neem contact op met Brouwerij De Klem.">
+  <section class="wrap midden kop">
+    <h1 class="streep">Neem snel contact op!</h1>
+    <p class="klein">Heb je vragen over onze producten of wil je een bestelling plaatsen?<br />Vul ons contactformulier in en wij helpen je graag verder.<br />Laat ons weten hoe we je kunnen assisteren!</p>
+  </section>
+  {/* Zonder server: het formulier opent een ingevulde e-mail in het mailprogramma van de bezoeker. */}
+  <form id="contact" data-email={site.email}>
+    <label>Naam *<input name="naam" autocomplete="name" required /></label>
+    <label>E-mail *<input name="email" type="email" autocomplete="email" required /></label>
+    <label>Telefoonnummer *<input name="telefoon" type="tel" autocomplete="tel" required /></label>
+    <label>Bericht *<textarea name="bericht" required></textarea></label>
+    <label class="vink"><input type="checkbox" name="nieuws" /> Ja, ik ontvang graag nieuws over aanbiedingen.</label>
+    <button class="knop" type="submit">Formulier verzenden</button>
+    <p class="klein" id="melding" role="status"></p>
+  </form>
+  <section class="grijs">
+    <div class="wrap">
+      <h2 class="streep midden">Contact</h2>
+      <div class="gegevens">
+        <a href={site.phoneHref}><Icon name="phone" size={30} />{site.phone}</a>
+        <a href={`mailto:${site.email}`}><Icon name="mail" size={30} />{site.email}</a>
+        <a href={site.maps}><Icon name="pin" size={30} />{site.address}</a>
+      </div>
+      <iframe src="https://www.google.com/maps?q=51.108584,4.351591&hl=nl&z=14&output=embed" title="Kaart met de ligging van Brouwerij De Klem" loading="lazy"></iframe>
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const body = [
+      `Naam: ${d.get('naam')}`,
+      `E-mail: ${d.get('email')}`,
+      `Telefoonnummer: ${d.get('telefoon')}`,
+      `Nieuws over aanbiedingen: ${d.get('nieuws') ? 'ja' : 'nee'}`,
+      '',
+      String(d.get('bericht')),
+    ].join('\r\n');
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Bericht via de website')}&body=${encodeURIComponent(body)}`;
+    document.querySelector('#melding')!.textContent =
+      `Je mailprogramma opent met je bericht. Verstuur het daar. Opent er niets? Mail dan naar ${form.dataset.email}.`;
+  });
+</script>
+<style>
+  .kop { padding-top: 85px; }
+  h1 { font-size: 40px; }
+  .kop p { margin-top: 26px; }
+  form { width: min(772px, 100% - 36px); margin: 36px auto 12px; line-height: 24px; }
+  label { display: block; margin-bottom: 18px; }
+  label input:not([type='checkbox']), textarea { display: block; width: 100%; height: 30px; margin-top: 10px; padding: 4px 8px; border: 1px solid #b4b4b4; font: inherit; font-size: 16px; color: inherit; background: #fff; }
+  textarea { height: 130px; }
+  .vink { display: flex; gap: 8px; align-items: baseline; margin-bottom: 38px; }
+  .knop { width: 100%; padding: 3px; }
+  #melding { margin-top: 8px; }
+  .grijs { background: var(--licht); padding: 112px 0 60px; }
+  .gegevens { display: flex; justify-content: space-between; gap: 40px; padding: 0 60px; margin: 48px 0; font-size: 18px; line-height: 22px; }
+  .gegevens a { display: flex; align-items: center; gap: 10px; max-width: 470px; }
+  .gegevens :global(svg) { flex: none; }
+  iframe { display: block; width: 100%; height: 550px; border: 0; }
+  @media (max-width: 767px) {
+    .kop { padding-top: 35px; }
+    h1 { font-size: 28px; }
+    .grijs { padding: 40px 0 18px; }
+    .gegevens { flex-direction: column; gap: 18px; padding: 0; margin: 24px 0; }
+    iframe { height: 400px; }
+  }
+</style>

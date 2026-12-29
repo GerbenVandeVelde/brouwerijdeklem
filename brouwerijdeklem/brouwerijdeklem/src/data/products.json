@@ -1,0 +1,214 @@
+[
+  {
+    "slug": "brouwerij-de-klem-flessenopener",
+    "name": "Brouwerij De Klem flessenopener",
+    "category": "brouwerij-de-klem",
+    "description": "<p>Met lasergravure, iedere opener is uniek.</p>",
+    "images": [
+      "/images/shop/brouwerij-de-klem-flessenopener.webp"
+    ],
+    "optionLabel": null,
+    "variants": [
+      {
+        "name": null,
+        "price": 3
+      }
+    ]
+  },
+  {
+    "slug": "hellegat-blond",
+    "name": "Hellegat Blond",
+    "category": "hellegat",
+    "description": "<p>Hellegat Blond (6,5%)</p>",
+    "images": [
+      "/images/shop/hellegat-blond.webp"
+    ],
+    "optionLabel": "Formaat",
+    "variants": [
+      {
+        "name": "Fles 33cl",
+        "price": 1.7
+      },
+      {
+        "name": "Doos 24x33cl",
+        "price": 35
+      }
+    ]
+  },
+  {
+    "slug": "hellegat-bruin",
+    "name": "Hellegat Bruin (6,5%)",
+    "category": "hellegat",
+    "description": "<p>Hellegat Bruin (6,5%)</p>",
+    "images": [
+      "/images/shop/hellegat-bruin.webp"
+    ],
+    "optionLabel": "Formaat",
+    "variants": [
+      {
+        "name": "Fles 33cl",
+        "price": 1.7
+      },
+      {
+        "name": "Doos 24x33cl",
+        "price": 35
+      }
+    ]
+  },
+  {
+    "slug": "hellegat-glas-33cl",
+    "name": "Hellegat Glas 33cl",
+    "category": "hellegat",
+    "description": "",
+    "images": [
+      "/images/shop/hellegat-glas-33cl.webp"
+    ],
+    "optionLabel": null,
+    "variants": [
+      {
+        "name": null,
+        "price": 2.5
+      }
+    ]
+  },
+  {
+    "slug": "hellegat-tripel",
+    "name": "Hellegat Tripel",
+    "category": "hellegat",
+    "description": "<p>Hellegat Tripel (8,5%)</p>",
+    "images": [
+      "/images/shop/hellegat-tripel.webp"
+    ],
+    "optionLabel": "Formaat",
+    "variants": [
+      {
+        "name": "Fles 33cl",
+        "price": 1.75
+      },
+      {
+        "name": "Doos 24x33cl",
+        "price": 38
+      }
+    ]
+  },
+  {
+    "slug": "hellegat-trui",
+    "name": "Hellegat Trui",
+    "category": "hellegat",
+    "description": "<p>Hellegat Hoodie</p>",
+    "images": [
+      "/images/shop/hellegat-trui.webp",
+      "/images/shop/hellegat-trui-2.webp",
+      "/images/shop/hellegat-trui-3.webp",
+      "/images/shop/hellegat-trui-4.webp"
+    ],
+    "optionLabel": "Maat",
+    "variants": [
+      {
+        "name": "Medium",
+        "price": 30
+      },
+      {
+        "name": "Large",
+        "price": 30
+      },
+      {
+        "name": "X-Large",
+        "price": 30
+      },
+      {
+        "name": "XX-Large",
+        "price": 30
+      },
+      {
+        "name": "XXX-Large",
+        "price": 30
+      }
+    ]
+  },
+  {
+    "slug": "klem-kado-koupon",
+    "name": "KLEM KADO KOUPON",
+    "category": "brouwerij-de-klem",
+    "description": "",
+    "images": [
+      "/images/shop/logo-shop.webp"
+    ],
+    "optionLabel": "Bedrag",
+    "variants": [
+      {
+        "name": "€ 25",
+        "price": 25
+      },
+      {
+        "name": "€ 50",
+        "price": 50
+      },
+      {
+        "name": "€ 100",
+        "price": 100
+      }
+    ]
+  },
+  {
+    "slug": "proeversbox-24-x-33cl",
+    "name": "Proeversbox 24 x 33cl",
+    "category": "brouwerij-de-klem",
+    "description": "<ul>\n<li>6 x 33cl Hellegat Blond</li>\n<li>4 x 33cl Hellegat Bruin</li>\n<li>6 x 33cl Hellegat Tripel</li>\n<li>4 x 33cl Rupeliaan</li>\n<li>4 x 33cl Rupeliaan Rouge</li>\n</ul>",
+    "images": [
+      "/images/shop/logo-shop.webp"
+    ],
+    "optionLabel": null,
+    "variants": [
+      {
+        "name": null,
+        "price": 38
+      }
+    ]
+  },
+  {
+    "slug": "rupeliaan",
+    "name": "Rupeliaan",
+    "category": "rupeliaan",
+    "description": "<p>Rupeliaan Tripel Hop (8,5%)</p>",
+    "images": [
+      "/images/shop/rupeliaan.webp",
+      "/images/shop/rupeliaan-2.webp"
+    ],
+    "optionLabel": "Formaat",
+    "variants": [
+      {
+        "name": "Fles 33cl",
+        "price": 1.75
+      },
+      {
+        "name": "Fles 75cl",
+        "price": 6
+      },
+      {
+        "name": "Doos 24x33cl",
+        "price": 38
+      }
+    ]
+  },
+  {
+    "slug": "rupeliaan-rouge",
+    "name": "Rupeliaan Rouge",
+    "category": "rupeliaan",
+    "description": "<p>Rupeliaan Rouge (8,5%)</p>",
+    "images": [
+      "/images/shop/rupeliaan-rouge.webp"
+    ],
+    "optionLabel": "Formaat",
+    "variants": [
+      {
+        "name": "Fles 33cl",
+        "price": 1.85
+      },
+      {
+        "name": "Doos 24x33cl",
+        "price": 39
+      }
+    ]
+  }
+]

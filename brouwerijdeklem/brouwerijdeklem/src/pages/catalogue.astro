@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Assortiment" description="Ontdek de bieren van Brouwerij De Klem: Hellegat, Rupeliaan en de Zoölogie Collectie.">
+  <div class="wrap">
+    <h1 class="streep midden">Ontdek onze bieren</h1>
+
+    <section class="rij" id="hellegat">
+      <div class="vorm foto links" style="--foto: url(/images/hellegat-tripel.webp)" role="img" aria-label="Glas Hellegat in de hand"></div>
+      <div class="info">
+        <h2>Hellegat</h2>
+        <p>Hellegat, Belgisch bier van de Rupelstreek, gebrouwen door Brouwerij De Klem ter ere van de arbeiders die eeuwen geleden in de steenbakkerijen langs de rivier werkten en deels werden uitbetaald met bier.</p><br />
+        <p><b>Hellegat Blond</b> (alc. 6,5% vol.), een dorstlessend doordrinkbier met een opmerkelijk aandeel pilsmout en een frisse toets van koriander en appelsienschil.</p>
+        <p><b>Hellegat Bruin</b> (alc. 6,5% vol.), een vlot doordrinkbaar, bruin bier, gebrouwen met floraal-kruidige hoppen, die zorgen voor een licht gerookte maar zachte afdronk.</p>
+        <p><b>Hellegat Tripel</b> (alc. 8,5% vol.), een degustatiebier gebrouwen op basis van Hellegat Blond, maar met méér mout, méér hop, méér kruiden … méér alcohol en met nog méér smaak.</p>
+        <div class="lijsten">
+          <div><u>Standaard assortiment:</u><ul><li>Hellegat Blond (6,5%)</li><li>Hellegat Bruin (6,5%)</li><li>Hellegat Tripel (8,5%)</li></ul></div>
+          <div><u>Limited editions:</u><ul><li>Hellegat Super Blond (7,5%)</li><li>Hellegat Kriek (8%)</li><li>Hellegat Winter (9,5%)</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rij om" id="rupeliaan">
+      <div class="vorm foto rechts" style="--foto: url(/images/rupeliaan-mout.webp)" role="img" aria-label="Fles Rupeliaan met lepels mout"></div>
+      <div class="info">
+        <h2>Rupeliaan</h2>
+        <p>De naam spreekt voor zich… Rupeliaan werd gelanceerd als hét bier van de Rupelstreek.</p>
+        <p>Je vindt dan ook de icoontjes van de 5 gemeenten terug in het embleem.</p>
+        <p>Op deze manier wil brouwerij De Klem haar steentje bijdragen in het bekend maken van de Rupelstreek en haar interessante natuur, wandel-, en fietspaden, cultuur en gastronomie.</p><br />
+        <u>Standaard assortiment:</u>
+        <ul class="ruim"><li>Rupeliaan (7,5%)</li><li>Rupeliaan Rouge (8%)</li></ul>
+        <p><b>Rupeliaan</b> (alc. 8,5% vol.), een amber-kleurig, “Tripel Hop” degustatiebier, gebrouwen met karamelmouten voor een volmondige, ronde smaak. De drie verschillende hopsoorten brengen dan weer kruidigheid en fruitige accenten in balans.</p><br />
+        <p><b>Rupeliaan Rouge</b> (alc. 8% vol.),<br />een rood degustatiebier op basis van Rupeliaan, met een perfecte blend van kersen- en kriekensap. De kersen zorgen voor de heerlijke geur en zoetigheid, de zuren van de kriek zorgen voor het verfrissende karakter en doordrinkbaarheid.</p>
+      </div>
+    </section>
+
+    <section class="rij zoo" id="zoologie-collectie">
+      <img src="/images/zoologie-logo.webp" alt="Zoölogie Collectie, Brouwerij De Klem" width="1000" height="707" loading="lazy" />
+      <div class="info">
+        <h2>Zoölogie Collectie</h2>
+        <p>De Zoölogie Collectie is een serie van speciaalbieren met uiteenlopende smaken, kleuren, alcoholgehaltes, ....</p>
+        <p>Alle bierstijlen komen vroeg of laat in dit wisselprogramma aan de beurt. Daarom zijn deze bieren qua beschikbaarheid beperkt in tijd en aanbod.</p><br />
+        <p class="klein"><b>Momenteel in assortiment: Pale Ale (5,2%) - Chimpansee</b></p>
+        <p>Verfrissend blond bier, met een late én dry-hopping van de <br class="breed" />fruitige cascade hop. Een hoge gistings bier vol smaak, <br class="breed" />maar met een lager alcoholpercentage</p>
+        <p class="vorige"><u>Vorige bieren uit de reeks:</u></p>
+        <ul class="ruim"><li>Imperial Stout (8%) - Damhert</li><li>Classic IPA (6%) - Aziatische Olifant</li><li>Peated Ale (5,6%) - Kiekendief</li></ul>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  h1 { font-size: 40px; padding-top: 112px; margin-bottom: 60px; }
+  h2 { font-size: 28px; }
+  .rij { display: grid; grid-template-columns: 620px 1fr; gap: 40px; padding-bottom: 64px; }
+  .om { grid-template-columns: 1fr 620px; }
+  .om .foto { order: 2; }
+  .om .info { padding: 10px 0 0 40px; }
+  .foto { height: 370px; }
+  .links { clip-path: polygon(25.8% 0, 100% 0, 74.2% 100%, 25.8% 100%, 0 75%, 0 25%); }
+  .rechts { clip-path: polygon(0 0, 74.2% 0, 100% 25%, 100% 75%, 74.2% 100%, 25.8% 100%); }
+  .info { font-size: 12px; max-width: 540px; }
+  .lijsten { display: flex; gap: 85px; margin-top: 22px; }
+  .lijsten ul { padding-left: 29px; }
+  .ruim { padding-left: 48px; line-height: 29px; margin-block: 16px 14px; }
+  .vorige { margin-top: 11px; }
+  .vorige + .ruim { margin-top: 4px; }
+  .zoo { grid-template-columns: 415px 1fr; padding-bottom: 14px; }
+  .zoo img { width: 476px; max-width: none; margin: 6px 0 0 -19px; }
+  .zoo .info { padding-top: 12px; }
+  @media (max-width: 1239px) {
+    .rij { grid-template-columns: 1fr 1fr; }
+    .om .info { padding-left: 0; }
+    .zoo img { width: 100%; margin-left: 0; }
+    .breed { display: none; }
+  }
+  @media (max-width: 767px) {
+    .wrap { padding: 0 36px; }
+    h1 { font-size: 28px; padding-top: 35px; margin-bottom: 54px; }
+    h2 { font-size: 24px; }
+    .rij { display: block; padding-bottom: 50px; }
+    .foto { height: 189px; clip-path: none; margin-bottom: 18px; }
+    .lijsten { display: grid; gap: 18px; }
+    .info, .om .info { padding: 0; max-width: none; font-size: 14px; }
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Algemeen" description="Brouwerij De Klem staat bekend om zijn ruime aanbod van niet-alledaagse, ambachtelijke bieren.">
+  <section class="wrap midden intro">
+    <img src="/images/logo-breed.webp" alt="" width="646" height="53" />
+    <h1 class="streep">Exclusieve ambachtelijke bieren</h1>
+    <p>Brouwerij De Klem staat bekend om zijn ruime aanbod van niet-alledaagse, ambachtelijke bieren.<br />
+      De meeste van onze bieren zijn slechts beperkt in tijd en aanbod beschikbaar, wat bijdraagt aan de exclusiviteit <br class="breed" />en unieke smaakbeleving die wij onze klanten bieden.<br />
+      Met trots brengen wij al bijna 15 jaar deze hoogwaardige bieren op de markt <br class="breed" />waarbij vakmanschap en passie doorsijpelen in elk slokje.</p>
+  </section>
+  <section class="wrap verhaal">
+    <div>
+      <h2 class="streep">Een uit de hand gelopen hobby ...</h2>
+      <h3>Sinds 2012</h3>
+      <div class="klein">
+        <p>In 2012 start het verhaal met een eerste brouwsel in de keuken en veel gesmos in de hobbykamer.</p><br />
+        <p>Bij het proeven van de eerste bieren kwam de naam "De Klem" tot leven. Het is dan ook een verwijzing naar "zich klem drinken", wat zoveel betekent als echt té veel "proeven".</p>
+        <p>Al snel werden de testbrouwsels omgetoverd tot finale recepten en werden Rupeliaan en de Hellegat bieren volledig afgewerkt en op de markt gebracht.</p><br />
+        <p>In 2022, exact tien jaar later, werd de Zoölogie Collectie gebrouwen, het nieuwste hoofdstuk van het Brouwerij De Klem verhaal.</p>
+      </div>
+    </div>
+    <div class="beeld">
+      <div class="vorm staand foto" style="--foto: url(/images/ketel.webp)" role="img" aria-label="Brouwketel met het logo van De Klem"></div>
+      <i class="deco staand" style="left:54px;top:3px;width:109px;height:124px;background:var(--geel);opacity:.6"></i>
+      <i class="deco staand" style="left:414px;top:422px;width:149px;height:172px;background:var(--blauw);opacity:.3"></i>
+      <i class="deco liggend" style="left:0;top:490px;width:73px;height:64px;background:var(--blauw);opacity:.3"></i>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { padding-top: 55px; }
+  .intro img { margin: 0 auto 28px; position: relative; left: -27px; }
+  h1 { font-size: 40px; }
+  .intro p { margin-top: 17px; }
+  .verhaal { display: flex; justify-content: space-between; padding-block: 146px 5px; }
+  .verhaal > :first-child { max-width: 540px; padding-top: 26px; }
+  .verhaal h3 { margin: 28px 0 9px; }
+  .beeld { position: relative; width: 563px; height: 594px; flex: none; }
+  .foto { position: absolute; left: 36px; width: 493px; height: 570px; }
+  @media (max-width: 1239px) {
+    .verhaal { gap: 40px; padding-block: 80px 40px; }
+    .beeld { width: 45%; height: auto; }
+    .foto { position: static; width: 100%; height: auto; aspect-ratio: 493 / 570; }
+    .beeld .deco { display: none; }
+    .breed { display: none; }
+  }
+  @media (max-width: 767px) {
+    .intro { padding-top: 24px; }
+    .intro img { left: 0; }
+    h1 { font-size: 28px; }
+    .verhaal { flex-direction: column; padding-block: 40px 30px; gap: 24px; }
+    .verhaal > :first-child { padding: 0; }
+    .beeld { width: 100%; }
+  }
+</style>

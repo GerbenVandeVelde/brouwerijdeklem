@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BlogList from '../../components/BlogList.astro';
+import Icon from '../../components/Icon.astro';
+import { blogCategories, formatDate } from '../../data/blog';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return [
+    ...posts.map((post) => ({ params: { slug: post.id }, props: { post, category: undefined } })),
+    ...blogCategories.map((category) => ({ params: { slug: category.slug }, props: { category, post: undefined } })),
+  ];
+}
+const { post, category } = Astro.props;
+const Content = post && (await render(post)).Content;
+const url = encodeURIComponent(new URL(`/blog/${Astro.params.slug}`, Astro.site).href);
+---
+{category && <Base title={category.name} section="/blog"><BlogList category={category.slug} heading="Blog" /></Base>}
+{post && Content && (
+  <Base title={post.data.title} description={post.data.excerpt.slice(0, 155)} image={post.data.image} section="/blog">
+    <article class="wrap">
+      <a href="/blog">‹ Alle berichten</a>
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+        {' | '}
+        {post.data.categories.map((c, i) => <>{i > 0 && ', '}<a href={`/blog/${c}`}>{blogCategories.find((b) => b.slug === c)?.name}</a></>)}
+      </p>
+      <div class="tekst"><Content /></div>
+      <p class="delen">Delen op:
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${url}`} aria-label="Delen op Facebook"><Icon name="facebook" size={20} /></a>
+        <a href={`https://x.com/intent/post?url=${url}`} aria-label="Delen op X"><Icon name="x" size={20} /></a>
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`} aria-label="Delen op LinkedIn"><Icon name="linkedin" size={20} /></a>
+      </p>
+    </article>
+  </Base>
+)}
+<style>
+  article { padding-block: 40px 26px; }
+  h1 { font-size: 40px; margin: 24px 0 8px; }
+  .meta { margin-bottom: 24px; }
+  .delen { display: flex; align-items: center; gap: 18px; border-block: 1px solid var(--tekst); padding: 8px 0; margin-top: 24px; }
+  @media (max-width: 767px) { article { padding-top: 20px; } h1 { font-size: 28px; } }
+</style>

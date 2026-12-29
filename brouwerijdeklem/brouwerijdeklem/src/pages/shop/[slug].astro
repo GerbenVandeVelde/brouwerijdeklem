@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories, euro, priceLabel, products } from '../../data/shop';
+import { site } from '../../data/site';
+export const getStaticPaths = () => products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+const { product: p } = Astro.props;
+const cat = categories.find((c) => c.slug === p.category)!;
+const heeftKeuze = p.variants.length > 1;
+---
+<Base title={p.name} description={`${p.name}, ${priceLabel(p)}. Bestel bij Brouwerij De Klem in Niel.`} image={p.images[0]} section="/shop">
+  <div class="wrap product">
+    <p class="kruimel"><a href="/">Home</a> › <a href="/shop">Alle producten</a> › <a href={`/shop/categorie/${cat.slug}`}>{cat.name}</a> › <b>{p.name}</b></p>
+    <div class="twee">
+      <div class="fotos">
+        {p.images.map((src, i) => <img src={src} alt={i ? `${p.name}, foto ${i + 1}` : p.name} loading={i ? 'lazy' : 'eager'} />)}
+      </div>
+      {/* Nog geen online betaling: de knop maakt een bestelmail. Hier komt later de winkelmand met Mollie. */}
+      <form id="bestel" data-email={site.shopEmail} data-product={p.name}>
+        <h1>{p.name}</h1>
+        <p class="prijs" id="prijs" aria-live="polite">{euro(p.variants[0].price)}</p>
+        <div class="tekst" set:html={p.description} />
+        {heeftKeuze && (
+          <label>{p.optionLabel}
+            <select name="keuze">{p.variants.map((v) => <option value={v.name} data-prijs={euro(v.price)}>{v.name}</option>)}</select>
+          </label>
+        )}
+        <label>Aantal<input name="aantal" type="number" min="1" value="1" required /></label>
+        <button class="knop" type="submit">Bestel via e-mail</button>
+        <p class="klein">Je mailprogramma opent met je bestelling. Lukt dat niet, mail dan naar <a href={`mailto:${site.shopEmail}`}>{site.shopEmail}</a>.</p>
+      </form>
+    </div>
+  </div>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#bestel')!;
+  const keuze = form.querySelector<HTMLSelectElement>('select');
+  const prijs = document.querySelector('#prijs')!;
+  const toon = () => { if (keuze) prijs.textContent = keuze.selectedOptions[0].dataset.prijs!; };
+  keuze?.addEventListener('change', toon);
+  toon();
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const wat = form.dataset.product + (keuze ? ` (${keuze.value})` : '');
+    const body = `Hallo,\r\n\r\nIk wil graag bestellen:\r\n${d.get('aantal')} x ${wat}, ${prijs.textContent} per stuk\r\n\r\nNaam:\r\nTelefoonnummer:\r\n`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Bestelling: ' + wat)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+<style>
+  .product { padding-block: 80px 80px; }
+  .kruimel { font-size: 14px; }
+  .twee { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 32px; }
+  .fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-content: start; }
+  .fotos img { width: 100%; border-radius: 4px; }
+  .fotos img:first-child { grid-column: 1 / -1; }
+  h1 { font: 700 40px/1.2 'Fira Sans', sans-serif; text-transform: none; }
+  .prijs { color: var(--blauw); font-weight: 700; font-size: 24px; margin: 8px 0 16px; }
+  label { display: block; margin-top: 20px; }
+  select, input { display: block; width: 100%; max-width: 320px; height: 44px; margin-top: 6px; padding: 0 12px; border: 1px solid var(--tekst); border-radius: 4px; font: inherit; font-size: 16px; color: inherit; background: #fff; }
+  input { max-width: 110px; }
+  .knop { margin: 28px 0 12px; }
+  @media (max-width: 767px) { .product { padding-block: 26px 40px; } .twee { grid-template-columns: 1fr; gap: 24px; margin-top: 16px; } h1 { font-size: 28px; } }
+</style>
